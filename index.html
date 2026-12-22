@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PALLU CREATOR TOOL</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #080d1b;
+  color: white;
+}
+
+header {
+  background: #101a32;
+  padding: 22px 12px;
+  text-align: center;
+  border-bottom: 2px solid #00d9ff;
+}
+
+header h1 {
+  color: #00d9ff;
+  font-size: 25px;
+}
+
+header p {
+  margin-top: 8px;
+  color: #ccc;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.hero h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.hero span {
+  color: #00d9ff;
+}
+
+.hero p {
+  color: #bbb;
+  line-height: 1.6;
+}
+
+.container {
+  padding: 15px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.card {
+  background: #121e38;
+  border: 1px solid #243c64;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  color: #00d9ff;
+  margin-bottom: 15px;
+}
+
+button {
+  background: linear-gradient(90deg,#007bff,#00d9ff);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #345;
+  background: #091225;
+  color: white;
+}
+
+textarea {
+  min-height: 90px;
+}
+
+img {
+  max-width: 100%;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+  background: #101a32;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ PALLU CREATOR TOOL</h1>
+  <p>All Creator Tools In One Place</p>
+</header>
+
+<section class="hero">
+  <h2>Welcome To <span>PALLU TOOL</span></h2>
+  <p>अपने फोटो, वीडियो और YouTube कंटेंट के लिए<br>
+  उपयोगी टूल एक ही जगह पर इस्तेमाल करें।</p>
+</section>
+
+<div class="container">
+
+  <div class="card">
+    <h3>📸 Photo Editor</h3>
+    <input type="file" id="photo" accept="image/*">
+    <img id="preview" style="display:none">
+    <button onclick="downloadPhoto()">फोटो डाउनलोड करें</button>
+  </div>
+
+  <div class="card">
+    <h3>📝 YouTube Title Generator</h3>
+    <input id="topic" placeholder="वीडियो का विषय लिखें">
+    <button onclick="makeTitle()">टाइटल बनाओ</button>
+    <textarea id="titleResult" placeholder="तुम्हारा टाइटल यहां आएगा"></textarea>
+    <button onclick="copyText('titleResult')">कॉपी करें</button>
+  </div>
+
+  <div class="card">
+    <h3>🔥 Hashtag Generator</h3>
+    <input id="category" placeholder="जैसे Comedy, Gaming">
+    <button onclick="makeTags()">हैशटैग बनाओ</button>
+    <textarea id="tagResult"></textarea>
+    <button onclick="copyText('tagResult')">कॉपी करें</button>
+  </div>
+
+  <div class="card">
+    <h3>📄 YouTube Description Generator</h3>
+    <input id="videoName" placeholder="वीडियो का नाम लिखें">
+    <button onclick="makeDescription()">डिस्क्रिप्शन बनाओ</button>
+    <textarea id="descriptionResult"></textarea>
+    <button onclick="copyText('descriptionResult')">कॉपी करें</button>
+  </div>
+
+</div>
+
+<footer>
+  <h3>PALLU CREATOR TOOL</h3>
+  <p>Created With ❤️ For Creators</p>
+  <p>© 2026 Pallu Creator Tool</p>
+</footer>
+
+<script>
+
+let selectedPhoto = null;
+
+document.getElementById("photo").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+
+  if (!file) return;
+
+  selectedPhoto = new Image();
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    selectedPhoto.src = event.target.result;
+    document.getElementById("preview").src = event.target.result;
+    document.getElementById("preview").style.display = "block";
+  };
+
+  reader.readAsDataURL(file);
+});
+
+function downloadPhoto() {
+  if (!selectedPhoto) {
+    alert("पहले फोटो चुनें");
+    return;
+  }
+
+  const a = document.createElement("a");
+  a.href = selectedPhoto.src;
+  a.download = "pallu-photo.png";
+  a.click();
+}
+
+function makeTitle() {
+  const topic = document.getElementById("topic").value;
+
+  if (!topic) return alert("पहले विषय लिखें");
+
+  document.getElementById("titleResult").value =
+    "🔥 " + topic + " | मजेदार वीडियो | जरूर देखें 😂";
+}
+
+function makeTags() {
+  const category = document.getElementById("category").value;
+
+  if (!category) return alert("पहले कैटेगरी लिखें");
+
+  const clean = category.replace(/[^a-zA-Z0-9]/g, "");
+
+  document.getElementById("tagResult").value =
+    "#" + clean + " #YouTube #Viral #Trending #PalluCreator #Creator";
+}
+
+function makeDescription() {
+  const name = document.getElementById("videoName").value;
+
+  if (!name) return alert("वीडियो का नाम लिखें");
+
+  document.getElementById("descriptionResult").value =
+    "नमस्कार दोस्तों! ❤️\n\n" +
+    "आज की वीडियो है: " + name + "\n\n" +
+    "वीडियो पसंद आए तो Like, Share और Subscribe जरूर करें।\n\n" +
+    "#YouTube #PalluCreator #Video";
+}
+
+function copyText(id) {
+  const text = document.getElementById(id);
+
+  if (!text.value) return alert("पहले कुछ बनाएं");
+
+  navigator.clipboard.writeText(text.value)
+    .then(() => alert("कॉपी हो गया!"));
+}
+
+</script>
+
+</body>
+</html>
