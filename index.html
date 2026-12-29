@@ -1,502 +1,321 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="Pallu Creator Tool — photo preview and helpful YouTube title, hashtag, and description generators, all in one place.">
-  <title>Pallu Creator Tool - Professional Creator Website</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --background: #080d1b;
-      --surface: #111a2d;
-      --surface-raised: #17233b;
-      --border: #263650;
-      --text: #f4f7ff;
-      --muted: #a7b2c7;
-      --accent: #5be7dc;
-      --accent-strong: #23bcb4;
-      --violet: #9885ff;
-      --danger: #ff9e9e;
-      --radius: 20px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pallu Creator Tool</title>
 
-    * { box-sizing: border-box; }
-
-    body {
-      min-width: 320px;
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 80% 0%, rgb(79 75 172 / 18%), transparent 35rem),
-        radial-gradient(ellipse at 10% 18%, rgb(30 181 174 / 12%), transparent 30rem),
-        var(--background);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
-    }
-
-    button, input, textarea { font: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; }
-
-    .site-header {
-      border-bottom: 1px solid rgb(167 178 199 / 12%);
-      background: rgb(8 13 27 / 78%);
-      backdrop-filter: blur(16px);
-    }
-
-    .header-inner, .page-width {
-      width: min(1120px, calc(100% - 40px));
-      margin-inline: auto;
-    }
-
-    .header-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      font-weight: 750;
-      letter-spacing: -.03em;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: linear-gradient(145deg, var(--accent), #8e9dff);
-      color: #07131e;
-      font-size: 20px;
-      box-shadow: 0 8px 25px rgb(91 231 220 / 20%);
-    }
-
-    .brand-name { font-size: 15px; }
-    .brand-name span { display: block; color: var(--muted); font-size: 11px; font-weight: 550; letter-spacing: .04em; }
-
-    .nav-link {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 650;
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-    .nav-link:hover, .nav-link:focus-visible { color: var(--accent); }
-
-    .hero {
-      padding: clamp(60px, 9vw, 104px) 0 56px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border: 1px solid rgb(91 231 220 / 24%);
-      border-radius: 999px;
-      background: rgb(91 231 220 / 7%);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-
-    h1 {
-      max-width: 850px;
-      margin: 22px auto 14px;
-      font-size: clamp(38px, 7vw, 68px);
-      line-height: 1.08;
-      letter-spacing: -.055em;
-    }
-
-    h1 span {
-      background: linear-gradient(100deg, var(--accent), #a99aff 70%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-copy {
-      max-width: 620px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: clamp(15px, 2vw, 18px);
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-top: 27px;
-      padding: 12px 18px;
-      border: 1px solid rgb(91 231 220 / 30%);
-      border-radius: 12px;
-      background: linear-gradient(110deg, rgb(91 231 220 / 14%), rgb(152 133 255 / 13%));
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    .hero-cta:hover { transform: translateY(-2px); border-color: var(--accent); }
-
-    .tools-section { padding: 12px 0 86px; scroll-margin-top: 24px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
-    .section-heading h2 { margin: 0; font-size: clamp(23px, 4vw, 30px); letter-spacing: -.035em; }
-    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
-    .tool-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
-
-    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-
-    .tool-card {
-      min-width: 0;
-      padding: clamp(20px, 3vw, 27px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: linear-gradient(150deg, rgb(23 35 59 / 90%), rgb(15 23 39 / 95%));
-      box-shadow: 0 18px 45px rgb(0 0 0 / 13%);
-    }
-
-    .card-top { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 19px; }
-    .tool-icon {
-      flex: 0 0 auto;
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgb(91 231 220 / 16%);
-      border-radius: 14px;
-      background: rgb(91 231 220 / 9%);
-      font-size: 21px;
-    }
-    .tool-card:nth-child(2) .tool-icon, .tool-card:nth-child(4) .tool-icon { border-color: rgb(152 133 255 / 20%); background: rgb(152 133 255 / 10%); }
-    .card-top h3 { margin: 0; font-size: 18px; letter-spacing: -.025em; }
-    .card-top p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
-
-    .field-label { display: block; margin-bottom: 7px; color: #dce5f5; font-size: 13px; font-weight: 650; }
-    .text-field, .output-field {
-      width: 100%;
-      border: 1px solid #33435e;
-      border-radius: 11px;
-      outline: none;
-      background: #0a1221;
-      color: var(--text);
-      transition: border-color .2s ease, box-shadow .2s ease;
-    }
-    .text-field { min-height: 47px; padding: 11px 13px; }
-    .output-field { min-height: 88px; padding: 12px 13px; resize: vertical; line-height: 1.6; }
-    .text-field::placeholder, .output-field::placeholder { color: #71809a; }
-    .text-field:focus, .output-field:focus { border-color: var(--accent-strong); box-shadow: 0 0 0 3px rgb(91 231 220 / 11%); }
-
-    .field-stack { margin-bottom: 13px; }
-    .button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 13px; }
-    .button {
-      min-height: 43px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 15px;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      color: #07131e;
-      font-size: 13px;
-      font-weight: 750;
-      transition: transform .18s ease, filter .18s ease, border-color .18s ease;
-    }
-    .button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
-    .button:focus-visible, .hero-cta:focus-visible, .nav-link:focus-visible, .brand:focus-visible { outline: 3px solid rgb(91 231 220 / 70%); outline-offset: 3px; }
-    .button:disabled { cursor: not-allowed; opacity: .48; }
-    .button-primary { background: linear-gradient(105deg, var(--accent), #9ce4ff); }
-    .button-secondary { border-color: #3a4962; background: #1b2940; color: #e8efff; }
-
-    .upload-box {
-      min-height: 110px;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      border: 1px dashed #536580;
-      border-radius: 13px;
-      background: rgb(10 18 33 / 65%);
-      text-align: center;
-      transition: border-color .2s ease, background .2s ease;
-    }
-    .upload-box:hover, .upload-box:focus-within { border-color: var(--accent); background: rgb(91 231 220 / 4%); }
-    .upload-box label { cursor: pointer; }
-    .upload-box strong { display: block; color: #e5edfa; font-size: 13px; }
-    .upload-box span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
-    .file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
-    .preview-wrap { margin-top: 14px; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: #0a1221; }
-    .preview-wrap[hidden] { display: none; }
-    .preview-wrap img { display: block; max-height: 280px; width: 100%; object-fit: contain; }
-    .preview-name { padding: 8px 11px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
-
-    .card-status { min-height: 20px; margin: 11px 0 0; color: var(--muted); font-size: 12px; }
-    .card-status[data-state="error"] { color: var(--danger); }
-    .card-status[data-state="success"] { color: var(--accent); }
-
-    .site-footer { border-top: 1px solid rgb(167 178 199 / 12%); padding: 25px 0; color: var(--muted); font-size: 12px; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .footer-inner p { margin: 0; }
-    .footer-brand { color: var(--text); font-weight: 700; }
-
-    @media (max-width: 700px) {
-      .tool-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 67px; }
-      .tools-section { padding-bottom: 58px; }
-    }
-
-    @media (max-width: 460px) {
-      .header-inner, .page-width { width: min(100% - 28px, 1120px); }
-      .header-inner { min-height: 68px; }
-      .tool-card { padding: 19px; }
-      .section-heading { align-items: flex-start; flex-direction: column; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-      .button-row .button { flex: 1; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d1b;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:15px;
+}
+header{
+ text-align:center;
+ padding:25px 10px;
+ background:#111a32;
+ border-radius:18px;
+ border:1px solid #263650;
+}
+header h1{color:#5be7dc}
+header p{color:#bbb}
+.card{
+ background:#111a32;
+ border:1px solid #263650;
+ border-radius:18px;
+ padding:20px;
+ margin:18px 0;
+}
+h2{color:#5be7dc;font-size:21px}
+input,textarea,select{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border-radius:12px;
+ border:1px solid #34445f;
+ background:#080d1b;
+ color:white;
+ font-size:16px;
+}
+button{
+ background:linear-gradient(90deg,#5be7dc,#89d9ff);
+ color:#07131e;
+ border:0;
+ padding:13px 20px;
+ border-radius:12px;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+ margin:5px 0;
+}
+.result{
+ background:#080d1b;
+ border:1px solid #34445f;
+ padding:15px;
+ border-radius:12px;
+ margin-top:12px;
+ white-space:pre-wrap;
+ line-height:1.7;
+}
+img{
+ max-width:100%;
+ border-radius:12px;
+ margin-top:12px;
+}
+footer{text-align:center;color:#aaa;padding:25px}
+</style>
 </head>
+
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Pallu Creator Tool home">
-        <span class="brand-mark" aria-hidden="true">⚡</span>
-        <span class="brand-name">PALLU CREATOR TOOL<span>YOUR CREATIVE WORKSPACE</span></span>
-      </a>
-      <a class="nav-link" href="#tools">Explore tools <span aria-hidden="true">↓</span></a>
-    </div>
-  </header>
 
-  <main id="top">
-    <section class="hero page-width" aria-labelledby="hero-title">
-      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Made for creators</div>
-      <h1 id="hero-title">Create more.<br><span>Grow your channel.</span></h1>
-      <p class="hero-copy">आपके अगले वीडियो को तैयार करने के लिए आसान टूल — फोटो प्रीव्यू, आकर्षक टाइटल, हैशटैग और डिस्क्रिप्शन। सब कुछ एक ही जगह।</p>
-      <a class="hero-cta" href="#tools">अपने क्रिएटर टूल्स इस्तेमाल करें <span aria-hidden="true">→</span></a>
-    </section>
+<header>
+<h1>🔥 PALLU CREATOR TOOL</h1>
+<p>आपका अपना वीडियो और क्रिएटर साथी</p>
+</header>
 
-    <section class="tools-section page-width" id="tools" aria-labelledby="tools-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="tools-title">Your creator toolkit</h2>
-          <p>अपना कंटेंट बनाएं और तैयार करें।</p>
-        </div>
-        <span class="tool-count">04 tools · Free to use</span>
-      </div>
+<!-- PHOTO TOOL -->
+<div class="card">
+<h2>📸 Photo Preview</h2>
+<p>अपनी फोटो देखें और डाउनलोड करें।</p>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" style="display:none">
+<br>
+<button onclick="downloadPhoto()">फोटो डाउनलोड करें ↓</button>
+</div>
 
-      <div class="tool-grid">
-        <article class="tool-card" aria-labelledby="photo-title">
-          <div class="card-top">
-            <span class="tool-icon" aria-hidden="true">📸</span>
-            <div><h3 id="photo-title">Photo preview</h3><p>अपनी फोटो देखें और डाउनलोड करें।</p></div>
-          </div>
-          <div class="upload-box">
-            <label for="photo"><strong>अपनी इमेज चुनें</strong><span>JPG, PNG, GIF या WebP</span></label>
-            <input class="file-input" type="file" id="photo" accept="image/*" aria-describedby="photoStatus">
-          </div>
-          <div class="preview-wrap" id="previewWrap" hidden>
-            <img id="preview" alt="चुनी गई फोटो का प्रीव्यू">
-            <div class="preview-name" id="photoName"></div>
-          </div>
-          <div class="button-row">
-            <button class="button button-primary" id="downloadPhoto" type="button" disabled>फोटो डाउनलोड करें <span aria-hidden="true">↓</span></button>
-          </div>
-          <p class="card-status" id="photoStatus" role="status" aria-live="polite">आपकी फोटो आपके डिवाइस पर ही रहती है।</p>
-        </article>
+<!-- COMEDY TOOL -->
+<div class="card">
+<h2>😂 Comedy Video Ideas</h2>
+<p>कॉमेडी वीडियो के नए आइडिया और डायलॉग पाएं।</p>
 
-        <article class="tool-card" aria-labelledby="title-tool-title">
-          <div class="card-top">
-            <span class="tool-icon" aria-hidden="true">✍️</span>
-            <div><h3 id="title-tool-title">YouTube title generator</h3><p>अपने वीडियो के लिए एक catchy title बनाएं।</p></div>
-          </div>
-          <div class="field-stack">
-            <label class="field-label" for="topic">वीडियो का विषय</label>
-            <input class="text-field" id="topic" type="text" placeholder="जैसे: मेरा पहला व्लॉग" autocomplete="off">
-          </div>
-          <button class="button button-primary" id="makeTitle" type="button">टाइटल बनाएं <span aria-hidden="true">→</span></button>
-          <div class="field-stack" style="margin-top: 17px; margin-bottom: 0;">
-            <label class="field-label" for="titleResult">आपका टाइटल</label>
-            <textarea class="output-field" id="titleResult" placeholder="आपका बनाया हुआ टाइटल यहां दिखेगा" readonly></textarea>
-          </div>
-          <div class="button-row"><button class="button button-secondary" type="button" data-copy="titleResult">कॉपी करें</button></div>
-          <p class="card-status" id="titleStatus" role="status" aria-live="polite"></p>
-        </article>
+<select id="comedyType">
+<option>दोस्तों वाली कॉमेडी</option>
+<option>गांव की देसी कॉमेडी</option>
+<option>फ्री फायर कॉमेडी</option>
+<option>पापा और बेटा कॉमेडी</option>
+<option>अकेले करने वाली कॉमेडी</option>
+</select>
 
-        <article class="tool-card" aria-labelledby="tag-tool-title">
-          <div class="card-top">
-            <span class="tool-icon" aria-hidden="true">#️⃣</span>
-            <div><h3 id="tag-tool-title">Hashtag generator</h3><p>अपनी कैटेगरी से hashtags तैयार करें।</p></div>
-          </div>
-          <div class="field-stack">
-            <label class="field-label" for="category">वीडियो कैटेगरी</label>
-            <input class="text-field" id="category" type="text" placeholder="जैसे: Comedy, Gaming" autocomplete="off">
-          </div>
-          <button class="button button-primary" id="makeTags" type="button">हैशटैग बनाएं <span aria-hidden="true">→</span></button>
-          <div class="field-stack" style="margin-top: 17px; margin-bottom: 0;">
-            <label class="field-label" for="tagResult">आपके हैशटैग</label>
-            <textarea class="output-field" id="tagResult" placeholder="आपके hashtags यहां दिखेंगे" readonly></textarea>
-          </div>
-          <div class="button-row"><button class="button button-secondary" type="button" data-copy="tagResult">कॉपी करें</button></div>
-          <p class="card-status" id="tagStatus" role="status" aria-live="polite"></p>
-        </article>
+<button onclick="makeComedy()">कॉमेडी आइडिया बताओ</button>
+<div class="result" id="comedyResult">यहां आपका कॉमेडी आइडिया आएगा।</div>
+</div>
 
-        <article class="tool-card" aria-labelledby="description-tool-title">
-          <div class="card-top">
-            <span class="tool-icon" aria-hidden="true">📝</span>
-            <div><h3 id="description-tool-title">Description generator</h3><p>वीडियो डिस्क्रिप्शन मिनटों में तैयार करें।</p></div>
-          </div>
-          <div class="field-stack">
-            <label class="field-label" for="videoName">वीडियो का नाम</label>
-            <input class="text-field" id="videoName" type="text" placeholder="जैसे: दिल्ली की मेरी पहली ट्रिप" autocomplete="off">
-          </div>
-          <button class="button button-primary" id="makeDescription" type="button">डिस्क्रिप्शन बनाएं <span aria-hidden="true">→</span></button>
-          <div class="field-stack" style="margin-top: 17px; margin-bottom: 0;">
-            <label class="field-label" for="descriptionResult">आपका डिस्क्रिप्शन</label>
-            <textarea class="output-field" id="descriptionResult" placeholder="आपका description यहां दिखेगा" readonly></textarea>
-          </div>
-          <div class="button-row"><button class="button button-secondary" type="button" data-copy="descriptionResult">कॉपी करें</button></div>
-          <p class="card-status" id="descriptionStatus" role="status" aria-live="polite"></p>
-        </article>
-      </div>
-    </section>
-  </main>
+<!-- SHAYARI TOOL -->
+<div class="card">
+<h2>✍️ Shayari Writer</h2>
+<p>अपनी पसंद की शायरी लिखवाएं।</p>
 
-  <footer class="site-footer">
-    <div class="footer-inner page-width">
-      <p><span class="footer-brand">PALLU CREATOR TOOL</span> · Made with <span aria-label="love">♥</span> for creators</p>
-      <p>© 2026 Pallu Creator Tool</p>
-    </div>
-  </footer>
+<select id="shayariType">
+<option value="love">प्यार की शायरी</option>
+<option value="sad">दर्द भरी शायरी</option>
+<option value="friend">दोस्ती की शायरी</option>
+<option value="attitude">एटीट्यूड शायरी</option>
+<option value="funny">मजेदार शायरी</option>
+<option value="motivation">मोटिवेशन शायरी</option>
+</select>
 
-  <script>
-    const photoInput = document.getElementById("photo");
-    const preview = document.getElementById("preview");
-    const previewWrap = document.getElementById("previewWrap");
-    const photoName = document.getElementById("photoName");
-    const photoStatus = document.getElementById("photoStatus");
-    const downloadButton = document.getElementById("downloadPhoto");
-    let selectedPhotoUrl = null;
-    let selectedPhotoFile = null;
+<button onclick="makeShayari()">शायरी बनाएं</button>
+<div class="result" id="shayariResult">आपकी शायरी यहां आएगी।</div>
+</div>
 
-    function setStatus(id, message, state = "") {
-      const status = document.getElementById(id);
-      status.textContent = message;
-      status.dataset.state = state;
-    }
+<!-- YOUTUBE TITLE -->
+<div class="card">
+<h2>🎬 YouTube Title Generator</h2>
+<p>वीडियो का विषय लिखें।</p>
+<input id="topic" placeholder="जैसे: फ्री फायर कॉमेडी">
+<button onclick="makeTitle()">टाइटल बनाएं →</button>
+<div class="result" id="titleResult">आपका टाइटल यहां दिखेगा।</div>
+</div>
 
-    photoInput.addEventListener("change", () => {
-      const file = photoInput.files && photoInput.files[0];
-      if (!file) return;
+<!-- HASHTAGS -->
+<div class="card">
+<h2>🔥 Hashtag Generator</h2>
+<input id="category" placeholder="जैसे: देसी कॉमेडी">
+<button onclick="makeTags()">हैशटैग बनाएं</button>
+<div class="result" id="tagResult"></div>
+</div>
 
-      if (!file.type.startsWith("image/")) {
-        setStatus("photoStatus", "कृपया एक मान्य इमेज फ़ाइल चुनें।", "error");
-        photoInput.value = "";
-        return;
-      }
+<!-- DESCRIPTION -->
+<div class="card">
+<h2>📝 Description Generator</h2>
+<input id="videoName" placeholder="वीडियो का नाम लिखें">
+<button onclick="makeDescription()">डिस्क्रिप्शन बनाएं</button>
+<div class="result" id="descriptionResult"></div>
+</div>
 
-      if (selectedPhotoUrl) URL.revokeObjectURL(selectedPhotoUrl);
-      selectedPhotoFile = file;
-      selectedPhotoUrl = URL.createObjectURL(file);
-      preview.src = selectedPhotoUrl;
-      previewWrap.hidden = false;
-      photoName.textContent = file.name;
-      downloadButton.disabled = false;
-      setStatus("photoStatus", "फोटो तैयार है — अब आप इसे डाउनलोड कर सकते हैं।", "success");
-    });
+<!-- QUESTION ANSWER -->
+<div class="card">
+<h2>💡 Creator Help</h2>
+<p>वीडियो और सोशल मीडिया से जुड़े सवाल पूछें।</p>
+<input id="question" placeholder="अपना सवाल लिखें">
+<button onclick="askQuestion()">जवाब देखें</button>
+<div class="result" id="answerResult"></div>
+</div>
 
-    downloadButton.addEventListener("click", () => {
-      if (!selectedPhotoUrl || !selectedPhotoFile) {
-        setStatus("photoStatus", "पहले अपनी फोटो चुनें।", "error");
-        return;
-      }
-      const link = document.createElement("a");
-      link.href = selectedPhotoUrl;
-      link.download = selectedPhotoFile.name;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setStatus("photoStatus", "आपकी फोटो डाउनलोड हो गई।", "success");
-    });
+<footer>
+🔥 PALLU CREATOR TOOL 🔥
+<p>Made for Creators</p>
+</footer>
 
-    document.getElementById("makeTitle").addEventListener("click", () => {
-      const topic = document.getElementById("topic").value.trim();
-      if (!topic) {
-        setStatus("titleStatus", "पहले वीडियो का विषय लिखें।", "error");
-        return;
-      }
-      document.getElementById("titleResult").value = `🔥 ${topic} | मजेदार वीडियो | जरूर देखें 😂`;
-      setStatus("titleStatus", "आपका टाइटल तैयार है।", "success");
-    });
+<script>
 
-    document.getElementById("makeTags").addEventListener("click", () => {
-      const category = document.getElementById("category").value.trim();
-      if (!category) {
-        setStatus("tagStatus", "पहले वीडियो कैटेगरी लिखें।", "error");
-        return;
-      }
-      const clean = category.replace(/[^\p{L}\p{N}]/gu, "");
-      if (!clean) {
-        setStatus("tagStatus", "कैटेगरी में अक्षर या अंक शामिल करें।", "error");
-        return;
-      }
-      document.getElementById("tagResult").value = `#${clean} #YouTube #Viral #Trending #PalluCreator #Creator`;
-      setStatus("tagStatus", "आपके हैशटैग तैयार हैं।", "success");
-    });
+let selectedPhoto = null;
 
-    document.getElementById("makeDescription").addEventListener("click", () => {
-      const name = document.getElementById("videoName").value.trim();
-      if (!name) {
-        setStatus("descriptionStatus", "पहले वीडियो का नाम लिखें।", "error");
-        return;
-      }
-      document.getElementById("descriptionResult").value =
-        `नमस्कार दोस्तों! ❤️\n\nआज की वीडियो है: ${name}\n\nवीडियो पसंद आए तो Like, Share और Subscribe जरूर करें।\n\n#YouTube #PalluCreator #Video`;
-      setStatus("descriptionStatus", "आपका डिस्क्रिप्शन तैयार है।", "success");
-    });
+document.getElementById("photo").addEventListener("change",function(e){
+ const file=e.target.files[0];
+ if(!file)return;
 
-    document.querySelectorAll("[data-copy]").forEach((button) => {
-      button.addEventListener("click", async () => {
-        const output = document.getElementById(button.dataset.copy);
-        const statusId = {
-          titleResult: "titleStatus",
-          tagResult: "tagStatus",
-          descriptionResult: "descriptionStatus"
-        }[output.id];
+ if(selectedPhoto)URL.revokeObjectURL(selectedPhoto);
 
-        if (!output.value) {
-          setStatus(statusId, "कॉपी करने से पहले कंटेंट बनाएं।", "error");
-          return;
-        }
+ selectedPhoto=URL.createObjectURL(file);
+ const img=document.getElementById("preview");
+ img.src=selectedPhoto;
+ img.style.display="block";
+});
 
-        try {
-          await navigator.clipboard.writeText(output.value);
-          setStatus(statusId, "कॉपी हो गया!", "success");
-        } catch (error) {
-          setStatus(statusId, "कॉपी नहीं हो पाया। अपने ब्राउज़र की clipboard अनुमति जांचें।", "error");
-        }
-      });
-    });
+function downloadPhoto(){
+ if(!selectedPhoto){
+ alert("पहले अपनी फोटो चुनें");
+ return;
+ }
+ const a=document.createElement("a");
+ a.href=selectedPhoto;
+ a.download="Pallu-Photo";
+ a.click();
+}
 
-    window.addEventListener("beforeunload", () => {
-      if (selectedPhotoUrl) URL.revokeObjectURL(selectedPhotoUrl);
-    });
-  </script>
+const comedyIdeas={
+ "दोस्तों वाली कॉमेडी":[
+ ["उधार मांगने वाला दोस्त",
+ "दोस्त: भाई 100 रुपये दे दे।\nमैं: पिछला कब देगा?\nदोस्त: पहले वाला हिसाब मत खोल, दोस्ती टूट जाएगी! 😂"],
+ ["बहाना बनाने वाला दोस्त",
+ "दोस्त: आज काम पर क्यों नहीं गया?\nमैं: छुट्टी थी।\nदोस्त: किसकी?\nमैं: मेरी अपनी! 😂"]
+ ],
+ "गांव की देसी कॉमेडी":[
+ ["गांव का इंटरनेट",
+ "मैं: नेटवर्क क्यों नहीं आ रहा?\nदोस्त: छत पर चढ़ जा।\nमैं: नेटवर्क चाहिए या आसमान छूना है! 😂"],
+ ["देसी पढ़ाई",
+ "दोस्त: पढ़ाई कैसी चल रही है?\nमैं: किताब खुली है।\nदोस्त: फिर?\nमैं: अब किताब भी मुझे देख रही है! 😂"]
+ ],
+ "फ्री फायर कॉमेडी":[
+ ["बॉडी शॉट खिलाड़ी",
+ "दोस्त: हेडशॉट मारना आता है?\nमैं: नहीं भाई!\nदोस्त: फिर क्या आता है?\nमैं: दुश्मन को बॉडी शॉट देकर परेशान करना! 😂"],
+ ["लूट का चक्कर",
+ "दोस्त: दुश्मन कहां है?\nमैं: पता नहीं।\nदोस्त: फिर बंदूक क्यों चला रहा?\nमैं: लूट को बता रहा हूं कि मैं आ रहा हूं! 😂"]
+ ],
+ "पापा और बेटा कॉमेडी":[
+ ["मोबाइल का सवाल",
+ "पापा: दिनभर मोबाइल चलाता है!\nबेटा: पापा काम कर रहा हूं।\nपापा: कैसा काम?\nबेटा: फोन की बैटरी खत्म करने का! 😂"]
+ ],
+ "अकेले करने वाली कॉमेडी":[
+ ["दो किरदार",
+ "किरदार 1: भाई पैसे हैं?\nकिरदार 2: नहीं!\nकिरदार 1: तो पार्टी कैसे होगी?\nकिरदार 2: सपने में! 😂"]
+ ]
+};
+
+function makeComedy(){
+ const type=document.getElementById("comedyType").value;
+ const list=comedyIdeas[type];
+ const item=list[Math.floor(Math.random()*list.length)];
+ document.getElementById("comedyResult").textContent=
+ "वीडियो का नाम: "+item[0]+"\n\nडायलॉग:\n"+item[1]+"\n\nरिकॉर्डिंग टिप: दोनों किरदारों की आवाज और अभिनय अलग-अलग रखें।";
+}
+
+const shayari={
+love:[
+"तेरी मुस्कान से दिन रोशन हो जाता है,\nतेरा नाम आते ही दिल खुश हो जाता है।",
+"कुछ बातें लफ्जों में कही नहीं जातीं,\nकुछ यादें दिल से कभी मिटाई नहीं जातीं।"
+],
+sad:[
+"खामोशी भी कभी-कभी बहुत कुछ कह जाती है,\nहंसती हुई आंखें भी कहानी बता जाती हैं।",
+"वक्त बदलता है तो लोग भी बदल जाते हैं,\nकुछ अपने भी अजनबी बन जाते हैं।"
+],
+friend:[
+"दोस्ती का रिश्ता बड़ा खास होता है,\nहर मुश्किल में दोस्त का साथ होता है।",
+"दोस्त वही जो मुश्किल में काम आए,\nहंसी के साथ हर गम भुलाए।"
+],
+attitude:[
+"हम अपनी पहचान खुद बनाते हैं,\nदूसरों के सहारे नहीं चलते हैं।",
+"अंदाज अपना सबसे निराला है,\nमेहनत ही हमारा सहारा है।"
+],
+funny:[
+"दिल में अरमान हजार रखते हैं,\nजेब में पैसे उधार रखते हैं।",
+"खाने का नाम सुनकर दौड़ आते हैं,\nकाम का नाम सुनकर सो जाते हैं।"
+],
+motivation:[
+"हार से डरकर रुकना नहीं,\nमंजिल मिले बिना झुकना नहीं।",
+"मेहनत का रास्ता अपनाते रहो,\nअपने सपनों को सजाते रहो।"
+]
+};
+
+function makeShayari(){
+ const type=document.getElementById("shayariType").value;
+ const list=shayari[type];
+ const item=list[Math.floor(Math.random()*list.length)];
+ document.getElementById("shayariResult").textContent=item;
+}
+
+function makeTitle(){
+ const topic=document.getElementById("topic").value.trim();
+ if(!topic){alert("वीडियो का विषय लिखें");return;}
+
+ document.getElementById("titleResult").textContent=
+ "🔥 "+topic+" देखकर हंसी नहीं रुकेगी 😂\n"+
+ "🤣 ऐसा वीडियो पहले कभी नहीं देखा!\n"+
+ "😱 "+topic+" में हो गया बड़ा कांड!\n"+
+ "😂 आखिर में जो हुआ देखकर हैरान रह जाओगे!";
+}
+
+function makeTags(){
+ const category=document.getElementById("category").value.trim();
+ if(!category){alert("विषय लिखें");return;}
+
+ document.getElementById("tagResult").textContent=
+ "#"+category.replace(/\s+/g,"")+
+ " #Comedy #Funny #DesiComedy #PalluComedy #ViralVideo #YouTube #Shorts #Entertainment";
+}
+
+function makeDescription(){
+ const name=document.getElementById("videoName").value.trim();
+ if(!name){alert("वीडियो का नाम लिखें");return;}
+
+ document.getElementById("descriptionResult").textContent=
+ "नमस्कार दोस्तों! ❤️\n\n"+
+ "आज के वीडियो में देखिए "+name+
+ "। वीडियो अच्छा लगे तो Like, Share और Subscribe जरूर करें।\n\n"+
+ "आपका प्यार और सपोर्ट हमारे लिए बहुत जरूरी है। ❤️\n\n"+
+ "#Comedy #PalluDesiComedy #Funny";
+}
+
+function askQuestion(){
+ const q=document.getElementById("question").value.trim().toLowerCase();
+ if(!q){alert("पहले सवाल लिखें");return;}
+
+ let answer="यह सवाल समझने के लिए और जानकारी चाहिए। वीडियो बनाने, एडिटिंग, YouTube टाइटल या कॉमेडी के बारे में सवाल पूछकर देखें।";
+
+ if(q.includes("कॉमेडी")||q.includes("comedy")){
+ answer="कॉमेडी वीडियो में शुरुआत के 2-3 सेकंड में मजेदार बात बोलें। फिर छोटा सा मजेदार सीन दिखाएं और अंत में पंचलाइन रखें।";
+ }
+ else if(q.includes("यूट्यूब")||q.includes("youtube")){
+ answer="YouTube पर नियमित वीडियो डालें। अच्छा टाइटल, साफ थंबनेल और शुरुआत में मजबूत हुक रखें।";
+ }
+ else if(q.includes("इंस्टाग्राम")||q.includes("instagram")){
+ answer="Instagram पर वीडियो साफ क्वालिटी में अपलोड करें। शुरुआत में ध्यान खींचने वाला सीन रखें।";
+ }
+ else if(q.includes("हैशटैग")||q.includes("hashtag")){
+ answer="वीडियो के विषय से जुड़े कुछ सही हैशटैग इस्तेमाल करें। केवल वायरल हैशटैग लगाने से वीडियो वायरल होने की गारंटी नहीं होती।";
+ }
+ else if(q.includes("शायरी")){
+ answer="शायरी के लिए ऊपर Shayari Writer खोलें और अपनी पसंद की कैटेगरी चुनें।";
+ }
+ document.getElementById("answerResult").textContent=answer;
+}
+
+</script>
+
 </body>
 </html>
